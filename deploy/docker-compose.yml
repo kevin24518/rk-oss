@@ -1,0 +1,31 @@
+services:
+  ruankao:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    ports:
+      - "8787:8787"
+    environment:
+      # 首个管理员初始化口令：用户表为空时打开站点会跳到 /setup，用它
+      # 创建管理员；建好后入口永久关闭，可从环境里移除。
+      SETUP_TOKEN: "${SETUP_TOKEN:-}"
+      # 会话签名密钥：不设则自动生成并持久化到数据卷（.auth-secret）。
+      BETTER_AUTH_SECRET: "${BETTER_AUTH_SECRET:-}"
+      # 站点公开地址（邮件里的验证/找回链接用），如 https://rk.example.com
+      APP_BASE_URL: "${APP_BASE_URL:-}"
+      # 可选：Resend 发信。不设则验证/找回链接只写入 mail_log（Outbox 模式）。
+      RESEND_API_KEY: "${RESEND_API_KEY:-}"
+      MAIL_FROM: "${MAIL_FROM:-}"
+      # 可选：公告刷新的推理研判（OpenAI 兼容端点，例如自有网关）。
+      # 不设则走规则模式（只认官方来源，偏保守）。
+      OPENAI_BASE_URL: "${OPENAI_BASE_URL:-}"
+      OPENAI_API_KEY: "${OPENAI_API_KEY:-}"
+      OPENAI_MODEL: "${OPENAI_MODEL:-}"
+      # 可选：Brave Search API（公告刷新搜索）；不设则用 DuckDuckGo。
+      BRAVE_API_KEY: "${BRAVE_API_KEY:-}"
+    volumes:
+      - ruankao-data:/data
+    restart: unless-stopped
+
+volumes:
+  ruankao-data:

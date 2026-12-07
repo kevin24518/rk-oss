@@ -1,0 +1,34 @@
+# Cloudflare Workers 部署配置。
+# 部署步骤见 README.md 的「Cloudflare 部署」一节。
+# database_id 需要先创建 D1 数据库后填入（wrangler d1 create）。
+
+name = "ruankao-architect-study"
+main = "server/src/index.worker.ts"
+compatibility_date = "2024-11-01"
+compatibility_flags = ["nodejs_compat"]
+
+# 前端静态资源（先 bun run build:client 生成 client/dist）
+[assets]
+directory = "client/dist"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "ruankao-architect-study"
+database_id = "00000000-0000-0000-0000-000000000000" # 改成你自己的 D1 数据库 ID（wrangler d1 create 的输出）
+
+[[r2_buckets]]
+binding = "FILES"
+bucket_name = "ruankao-architect-study"
+
+# 每天 02:15 UTC（北京时间 10:15）刷新公告状态；
+# 每天 00:05 UTC（北京时间 08:05，Resend 的 UTC 日额度刚重置）补发待发邮件
+[triggers]
+crons = ["15 2 * * *", "5 0 * * *"]
+
+# 迁移 SQL 以文本模块导入（server/src/index.worker.ts）
+[[rules]]
+type = "Text"
+globs = ["**/*.sql"]
+fallthrough = true

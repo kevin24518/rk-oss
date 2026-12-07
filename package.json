@@ -1,0 +1,38 @@
+{
+  "dependencies": {
+    "@tanstack/react-query": "5.100.10",
+    "better-auth": "^1.7.29",
+    "drizzle-orm": "0.45.2",
+    "hono": "^4.7.0",
+    "pdfjs-dist": "4.10.38",
+    "react": "19.2.5",
+    "react-dom": "19.2.5",
+    "recharts": "2.15.3",
+    "zod": "4.4.3"
+  },
+  "description": "软考高级系统架构设计师备考应用（由 Muse Space 移植的独立部署版：一套代码，Cloudflare / 自托管双目标）",
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.13",
+    "@types/node": "^24.0.0",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "@vitejs/plugin-react": "^4.4.0",
+    "bun-types": "^1.4.5",
+    "tailwindcss": "4.1.13",
+    "tailwindcss-safe-area": "1.3.0",
+    "typescript": "5.6.3",
+    "vite": "^6.3.0",
+    "wrangler": "^3.114.0"
+  },
+  "name": "ruankao-architect-study-app",
+  "scripts": {
+    "build:client": "vite build --config client/vite.config.ts",
+    "dev:server": "bun run --watch server/src/index.node.ts",
+    "smoke": "bun run scripts/smoke.mjs",
+    "start": "bun run server/src/index.node.ts",
+    "typecheck": "tsc --noEmit -p client/tsconfig.json && tsc --noEmit -p server/tsconfig.json"
+  },
+  "type": "module",
+  "version": "0.1.0",
+  "license": "MIT"
+}

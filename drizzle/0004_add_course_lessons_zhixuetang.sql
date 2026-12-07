@@ -1,0 +1,15 @@
+CREATE TABLE course_lessons (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  kind TEXT NOT NULL,
+  chapter TEXT NOT NULL DEFAULT '',
+  title TEXT NOT NULL,
+  duration_sec INTEGER NOT NULL DEFAULT 0,
+  live_date TEXT,
+  live_time TEXT,
+  stage TEXT,
+  elective INTEGER NOT NULL DEFAULT 0,
+  note TEXT NOT NULL DEFAULT '',
+  done INTEGER NOT NULL DEFAULT 0,
+  done_at INTEGER,
+  sort INTEGER NOT NULL DEFAULT 0
+);

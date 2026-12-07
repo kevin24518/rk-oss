@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="240" viewBox="0 0 760 240">
+  <title>rkn logo A lockup - layers with wordmark</title>
+  <rect x="30" y="158" width="180" height="36" rx="11" fill="#1d4ed8"/>
+  <rect x="46" y="116" width="148" height="36" rx="11" fill="#2563eb"/>
+  <rect x="62" y="74" width="116" height="36" rx="11" fill="#0ea5e9"/>
+  <circle cx="182" cy="60" r="31" fill="#f59e0b"/>
+  <circle cx="182" cy="60" r="31" fill="none" stroke="#ffffff" stroke-width="5"/>
+  <path d="M167 60 l10 10 l21 -23" fill="none" stroke="#ffffff" stroke-width="8"
+        stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="268" y="126" font-family="Noto Sans CJK SC" font-size="82" font-weight="700" fill="#0f172a">软考备考</text>
+  <text x="274" y="180" font-family="Noto Sans CJK SC" font-size="31" fill="#64748b" letter-spacing="4">系统架构设计师 · 备考平台</text>
+</svg>
